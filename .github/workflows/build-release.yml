@@ -42,8 +42,8 @@ jobs:
           mkdir -p pkg
           cp manifest.yml README.md pkg/
           cp bin/Release/net8.0/SchoolTools.StpClassIslandPlugin.dll pkg/
-          curl -fL -o app.ico "https://raw.githubusercontent.com/me13354091017/SCHOOL_TOOLS_PDF/main/SCHOOL_PDF/Resources/app.ico"
-          convert 'app.ico[6]' pkg/icon.png
+          curl -fL -o pkg/icon.png "https://raw.githubusercontent.com/me13354091017/SCHOOL_TOOLS_PDF/main/SCHOOL_PDF/Resources/InkCanvasArtistry.png"
+          file pkg/icon.png
           (cd pkg && zip -q -r ../SchoolTools.StpClassIslandPlugin.cipx .)
           unzip -l SchoolTools.StpClassIslandPlugin.cipx
 
