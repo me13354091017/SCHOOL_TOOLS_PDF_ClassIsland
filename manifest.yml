@@ -1,0 +1,10 @@
+id: schooltools.stp.bridge
+name: SCHOOL_TOOLS PDF 联动
+description: 仅支持 ClassIsland 2.1.0.1。读取 ClassIsland 时间与课表同步到 STP；下课时通知 STP 自动保存到原 PDF 并关闭；并在 ClassIsland 自动化中提供打开/关闭黑板、保存、切换工具、撤销重做等行动。
+entranceAssembly: "SchoolTools.StpClassIslandPlugin.dll"
+url: https://github.com/me13354091017/SCHOOL_TOOLS_PDF_ClassIsland
+author: SCHOOL_TOOLS
+version: 1.1.0.0
+apiVersion: 2.1.0.1
+icon: icon.png
+readme: README.md

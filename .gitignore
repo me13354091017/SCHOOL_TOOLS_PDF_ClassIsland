@@ -1,0 +1,7 @@
+bin/
+obj/
+lib/
+pkg/
+ci_extract/
+*.zip
+*.ico

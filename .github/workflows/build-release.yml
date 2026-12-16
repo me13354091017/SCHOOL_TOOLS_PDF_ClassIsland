@@ -1,0 +1,67 @@
+name: Build and Release Plugin
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Prepare ClassIsland 2.1.0.1 references
+        run: |
+          set -e
+          curl -fL -o classisland.zip "https://github.com/ClassIsland/ClassIsland/releases/download/2.1.0.1/ClassIsland_app_windows_x64_full_folder.zip"
+          mkdir -p ci_extract lib
+          unzip -q -o classisland.zip -d ci_extract
+          CORE_DIR="$(dirname "$(find ci_extract -name ClassIsland.Core.dll -print -quit)")"
+          echo "ClassIsland Core dir: $CORE_DIR"
+          for f in ClassIsland.Core.dll ClassIsland.Shared.dll ClassIsland.Shared.IPC.dll \
+                   Microsoft.Extensions.Hosting.Abstractions.dll \
+                   Microsoft.Extensions.DependencyInjection.Abstractions.dll \
+                   Microsoft.Extensions.DependencyInjection.dll \
+                   CommunityToolkit.Mvvm.dll; do
+            cp "$CORE_DIR/$f" lib/
+          done
+
+      - name: Build and package .cipx
+        run: |
+          set -e
+          dotnet build StpClassIslandPlugin.csproj -c Release -p:ClassIslandLibDir=lib
+          mkdir -p pkg
+          cp manifest.yml README.md pkg/
+          cp bin/Release/net8.0/SchoolTools.StpClassIslandPlugin.dll pkg/
+          curl -fL -o app.ico "https://raw.githubusercontent.com/me13354091017/SCHOOL_TOOLS_PDF/main/SCHOOL_PDF/Resources/app.ico"
+          convert 'app.ico[6]' pkg/icon.png
+          (cd pkg && zip -q -r ../SchoolTools.StpClassIslandPlugin.cipx .)
+          unzip -l SchoolTools.StpClassIslandPlugin.cipx
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SchoolTools.StpClassIslandPlugin
+          path: SchoolTools.StpClassIslandPlugin.cipx
+
+      - name: Publish release if version not released
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VERSION="$(awk '/^version:/{gsub(/\r/,""); print $2}' manifest.yml | tr -d '"')"
+          TAG="v${VERSION}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" SchoolTools.StpClassIslandPlugin.cipx \
+              --target "$GITHUB_SHA" \
+              --title "SCHOOL_TOOLS PDF 联动插件 ${TAG}" \
+              --notes "仅支持 ClassIsland 2.1.0.1 的 SCHOOL_TOOLS PDF 联动插件 v${VERSION}。下载 .cipx 后在 ClassIsland 2.1.0.1 中导入并启用。"
+          fi

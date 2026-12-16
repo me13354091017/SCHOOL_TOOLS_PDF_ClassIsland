@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>SchoolTools.StpClassIslandPlugin</AssemblyName>
+    <RootNamespace>SchoolTools.StpClassIslandPlugin</RootNamespace>
+    <Version>1.1.0</Version>
+    <EnableDefaultItems>true</EnableDefaultItems>
+    <NoWarn>CS1701;CS1702;CS8632</NoWarn>
+    <!-- ClassIsland 2.1.0.1 引用 DLL 目录；CI 会下载官方 2.1.0.1 发布包并解压到此目录 -->
+    <ClassIslandLibDir Condition="'$(ClassIslandLibDir)' == ''">lib</ClassIslandLibDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ClassIsland.Core">
+      <HintPath>$(ClassIslandLibDir)/ClassIsland.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ClassIsland.Shared">
+      <HintPath>$(ClassIslandLibDir)/ClassIsland.Shared.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ClassIsland.Shared.IPC">
+      <HintPath>$(ClassIslandLibDir)/ClassIsland.Shared.IPC.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions">
+      <HintPath>$(ClassIslandLibDir)/Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>$(ClassIslandLibDir)/Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection">
+      <HintPath>$(ClassIslandLibDir)/Microsoft.Extensions.DependencyInjection.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CommunityToolkit.Mvvm">
+      <HintPath>$(ClassIslandLibDir)/CommunityToolkit.Mvvm.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
