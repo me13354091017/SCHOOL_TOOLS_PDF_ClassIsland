@@ -1,4 +1,4 @@
-# SCHOOL_TOOLS PDF 联动插件（ClassIsland 2.1.0.1 专用）
+作者：me13354091017（GitHub）
 
 配合 [SCHOOL_TOOLS_PDF（STP）](https://github.com/me13354091017/SCHOOL_TOOLS_PDF) 使用，为 ClassIsland 与 STP 提供课表同步和自动化联动。
 
