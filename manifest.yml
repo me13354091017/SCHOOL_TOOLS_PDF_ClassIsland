@@ -4,7 +4,7 @@ description: 仅支持 ClassIsland 2.1.0.1。读取 ClassIsland 时间与课表�
 entranceAssembly: "SchoolTools.StpClassIslandPlugin.dll"
 url: https://github.com/me13354091017/SCHOOL_TOOLS_PDF_ClassIsland
 author: me13354091017
-version: 1.1.1.0
+version: 1.1.2.0
 apiVersion: 2.1.0.1
 icon: icon.png
 readme: README.md

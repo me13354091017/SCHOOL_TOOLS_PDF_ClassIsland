@@ -58,7 +58,23 @@ public sealed class StpScheduleReporter : IHostedService
         var now = DateTime.UtcNow;
         if ((now - _lastEndSentUtc).TotalSeconds < 2) return;
         _lastEndSentUtc = now;
-        _ = StpBridge.PostAsync("/event/class-end", "{}");
+        _ = SendClassEndWithRetryAsync();
+    }
+
+    /// <summary>下课事件发送带重试：STP 保存/重开 PDF 或短时忙碌时单次 700ms 超时可能失败，
+    /// 重试几次确保自动保存与关闭不会因一次请求失败而丢失。</summary>
+    private static async Task SendClassEndWithRetryAsync()
+    {
+        int[] delaysMs = { 0, 500, 1200 };
+        foreach (int delay in delaysMs)
+        {
+            if (delay > 0)
+            {
+                try { await Task.Delay(delay).ConfigureAwait(false); } catch { return; }
+            }
+            if (await StpBridge.PostAsync("/event/class-end", "{}").ConfigureAwait(false))
+                return;
+        }
     }
 
     private async Task LoopAsync(CancellationToken token)
@@ -69,8 +85,8 @@ public sealed class StpScheduleReporter : IHostedService
             try
             {
                 var state = _lessons.CurrentState;
-                if (_lastState == TimeState.OnClass && state != TimeState.OnClass
-                    && (state == TimeState.Breaking || state == TimeState.AfterSchool))
+                // 只要离开 OnClass（课间/放学/进入预备等）就视为下课，避免只认 Breaking/AfterSchool 时漏触发自动保存
+                if (_lastState == TimeState.OnClass && state != TimeState.OnClass)
                     TriggerClassEnd();
                 _lastState = state;
 

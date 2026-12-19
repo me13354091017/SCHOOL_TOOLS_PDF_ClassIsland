@@ -5,7 +5,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>SchoolTools.StpClassIslandPlugin</AssemblyName>
     <RootNamespace>SchoolTools.StpClassIslandPlugin</RootNamespace>
-    <Version>1.1.1.0</Version>
+    <Version>1.1.2.0</Version>
     <EnableDefaultItems>true</EnableDefaultItems>
     <NoWarn>CS1701;CS1702;CS8632</NoWarn>
     <!-- ClassIsland 2.1.0.1 引用 DLL 目录；CI 会下载官方 2.1.0.1 发布包并解压到此目录 -->
